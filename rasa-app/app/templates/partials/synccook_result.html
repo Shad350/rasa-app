@@ -1,0 +1,55 @@
+<div class="bg-white border border-stone-200 rounded-3xl p-6 mt-6 shadow-sm space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Synchronized Thali Timeline</span>
+            <h3 class="text-xl font-bold text-stone-900 mt-0.5">
+                {% for dish in plan.dishes %}{{ dish }}{% if not loop.last %} + {% endif %}{% endfor %}
+            </h3>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-center">
+                <span class="block text-[10px] uppercase font-bold text-emerald-800">Time Saved</span>
+                <span class="text-sm font-extrabold text-emerald-700 font-mono">⚡ ~{{ plan.time_saved_mins }} mins</span>
+            </div>
+            <div class="bg-stone-100 border border-stone-200 px-3 py-1.5 rounded-xl text-center">
+                <span class="block text-[10px] uppercase font-bold text-stone-600">Total Duration</span>
+                <span class="text-sm font-extrabold text-stone-800 font-mono">{{ plan.total_time_mins }} mins</span>
+            </div>
+        </div>
+    </div>
+
+    {% if plan.batch_hacks %}
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">🔥 Pro Chef Multi-Tasking Hacks:</h4>
+        <ul class="space-y-1.5 text-xs text-amber-950">
+            {% for hack in plan.batch_hacks %}
+            <li class="flex items-start gap-2">
+                <span class="text-amber-600 font-bold">✓</span>
+                <span>{{ hack }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Live Cooking Sequence:</h4>
+        <div class="relative border-l-2 border-amber-200 ml-3 space-y-4 pl-6">
+            {% for step in plan.timeline %}
+            <div class="relative group">
+                <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white {% if step.is_shared_hack %}bg-amber-500 ring-4 ring-amber-100{% else %}bg-stone-400{% endif %}"></div>
+                <div class="bg-stone-50 p-4 rounded-2xl border {% if step.is_shared_hack %}border-amber-300 bg-amber-50/40{% else %}border-stone-200{% endif %}">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-mono text-xs font-bold text-amber-700">{{ step.timestamp_mins }}</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-stone-200 text-stone-700">{{ step.station }}</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md {% if step.is_shared_hack %}bg-amber-200 text-amber-900{% else %}bg-emerald-100 text-emerald-800{% endif %}">{{ step.dish_tag }}</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-stone-800 font-medium">{{ step.instruction }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

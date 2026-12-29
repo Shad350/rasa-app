@@ -1,0 +1,28 @@
+<div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mt-6 shadow-sm transition-all duration-300">
+    <div class="flex items-center justify-between pb-3 border-b border-amber-200">
+        <h3 class="text-xl font-bold text-amber-900">Recommended Swaps for {{ result.dish_context }}</h3>
+        <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
+            Authenticity: {{ result.authenticity_rating_out_of_10 }}/10
+        </span>
+    </div>
+
+    <div class="space-y-4 mt-4">
+        {% for swap in result.swaps %}
+        <div class="bg-white p-4 rounded-xl border border-amber-100 shadow-sm">
+            <div class="flex items-center justify-between">
+                <span class="text-sm line-through text-stone-400 font-medium">{{ swap.original_ingredient }}</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-mono">Ratio: {{ swap.ratio_multiplier }}x</span>
+            </div>
+            <p class="text-lg font-bold text-emerald-700 mt-1">✨ Use: {{ swap.substitute_name }}</p>
+            <p class="text-sm text-stone-600 mt-2"><strong>Why it works:</strong> {{ swap.culinary_reasoning }}</p>
+            <div class="mt-2 bg-stone-50 p-2.5 rounded-lg text-xs text-stone-700 border border-stone-200">
+                <strong>🍳 Cooking Adjustment:</strong> {{ swap.step_modifications }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if result.pro_tip %}
+    <p class="text-xs text-stone-500 mt-4 italic text-center">💡 {{ result.pro_tip }}</p>
+    {% endif %}
+</div>
